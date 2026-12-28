@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o VolumeSkip-github.zip
+      - run: sed -i 's/Manifest.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER/"android.permission.SET_VOLUME_KEY_LONG_PRESS_LISTENER"/' app/src/main/java/com/example/volumeskip/MainActivity.kt
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
